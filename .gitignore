@@ -1,0 +1,23 @@
+# Raw data (too large, download from source)
+# Ignore every CSV in data/ except the small sample we make in Phase 1
+data/*.csv
+!data/sample_5000.csv
+data/*.zip
+data/raw/
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+*.tmp
+~$*
