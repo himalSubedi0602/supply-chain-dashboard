@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 2 — Excel analysis (Phase 0 waits only on the Power BI build test)
+**Current phase:** Phase 2 — Excel analysis
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -11,7 +11,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 ## Phase checklist
 | No. | Phase | Timebox | Status | Done date |
 |---|---|---|---|---|
-| 0 | Setup | 1 hr | ◐ Doing | |
+| 0 | Setup | 1 hr | ☑ Done | 2026-12-14 |
 | 1 | Data understanding (Python) | 2 hrs | ☑ Done | 2026-12-12 |
 | 2 | Excel analysis | 4 hrs | ☐ To Do | |
 | 3 | Power Query cleaning | 4 hrs | ☐ To Do | |
@@ -53,6 +53,9 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 - Small surprise: `openpyxl` wasn't installed, fixed by the toolbox above.
 - **Power BI Desktop doesn't run on a Mac.** It's like a game made only for PlayStation: our Mac is a different machine, so it can't run it directly. Options we found: (1) a campus computer or the university's "virtual desktop" (a Windows computer you use through the internet), (2) Power BI in the web browser (works on Mac, but some building tools may be missing), (3) a free "pretend Windows computer" inside the Mac (VMware Fusion + Windows 11 ARM; tight on our 8 GB of memory). Bonus: Excel for Mac has Power Query, so we can practice cleaning steps there. *Decision: pending; Himal checks what UWGB offers.*
   - **Update 2026-12-12:** Logged in to app.powerbi.com with the UWGB email. It worked, with a **Free** license. In simple words: we got a library card, but the basic kind. We can build things in our own private space ("My workspace") but can't share them with others in Power BI. That's fine for us, because we share with screenshots and GitHub. Still to test: can we *build* (make tables, write DAX) in the browser? And still to ask IT about a campus/virtual Windows computer.
+  - **Update 2026-12-14:** Confirmed again: Power BI web works, Free license. The "build test" (upload a CSV + make a table with `CALENDAR`) isn't done yet. Must do it before Phase 3. A Free license is enough for the test, since it happens in our own "My workspace."
+  - **✅ Build test PASSED (2026-12-14).** The "make a dataset" button didn't work, so we tried a different door: uploaded a tiny Excel file to My workspace. That created a dataset (semantic model). In it, "Open data model" → "New table" → `CALENDAR(...)` made a date table, and "Mark as date table" exists. *Simple version:* the front door was stuck, but the side door opened, and the kitchen inside has the tools we need. **Decision: build in Power BI web. No campus lab needed for the model and DAX.**
+  - **Still to check at the start of Phase 3:** (1) edits are still there after closing and reopening; (2) we can build and save report visuals; (3) whether Power Query (cleaning) works in the browser. If (3) doesn't, the backup is: do the cleaning in Power Query inside Excel for Mac, then upload the clean file.
 
 ### Phase 1 — Data understanding (2026-12-12)
 **What we did, in simple words:**
@@ -103,7 +106,7 @@ Also small: 4 columns are empty or always the same value (dropped); "South of  U
 ## Blockers (three-strike rule)
 | No. | Problem | Tries | Fallback chosen | Resolved? |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | Power BI web (Free license): clicking "Create only semantic model" creates nothing. No pop-up, no error, My workspace stays empty. *Simple version:* we pressed the "make" button and nothing came out of the machine, and it didn't say why. | 2 (2026-12-14) | Stop retrying. Ask UWGB IT (campus lab / virtual desktop / why creating fails). Not needed until Phase 3, so we continue with Phase 2. **Resolved:** uploading an Excel file (My workspace → Upload) worked instead, and the build test passed. | ☑ Yes (2026-12-14) |
 
 ---
 
@@ -116,4 +119,5 @@ Also small: 4 columns are empty or always the same value (dropped); "South of  U
 - **Why not upload the raw data?** It's ~180k rows (too big for a code repo) and it's someone else's dataset. I link to the source instead and keep it out with `.gitignore`.
 - **What is data profiling?** Checking the data before analyzing it: size, types, blanks, duplicates, and whether columns agree. My best example: the "Order Profit Per Order" column is actually profit per *item*. I proved it because the value differs between items of the same order in 70% of orders.
 - **Data-quality fix to explain in the interview (pick one):** canceled shipments. 7,754 rows were never delivered, but 4,423 of them look late by their dates. I left them out of the late rate, so the rate is 57.3% instead of a misleading 54.8%. (Same result whether you count item rows or whole orders: 2,855 of 65,752 orders were canceled.)
+- **How I got Power BI working on a Mac:** Power BI Desktop is Windows-only, so I used Power BI on the web with my university account (Free license). Creating a dataset from the "paste data" button failed silently, so I uploaded an Excel file instead and tested that I could write DAX and mark a date table in the browser.
 - **What is a virtual environment?** A private toolbox of Python packages for one project, so it doesn't break or depend on other projects. 
