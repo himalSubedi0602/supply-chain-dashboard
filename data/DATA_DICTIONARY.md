@@ -115,7 +115,7 @@ Where the notes come from: our checks in `python/01_profile_data.ipynb`.
 1. **"Order Profit Per Order" is per item, not per order.** Renamed to Item Profit.
 2. **Dates are stored as text.** Convert them to Date/Time.
 3. **Country names are in Spanish.** Translate them so the map works.
-4. **"South of  USA" has a double space.** Trim it.
+4. **Some text has extra spaces** (at the end, or double inside): 3 regions ("US Center ", "West of USA ", "South of  USA "), 5 categories ("Cameras ", "As Seen on  TV!", …), 1 department ("Health and Beauty "), 4 product names ("Toys ", …). Trim and clean them.
 5. **"Late delivery"** always means real days > scheduled days.
 6. **Scheduled days are fixed per mode:** Same Day 0, First 1, Second 2, Standard 4.
 7. **Late_delivery_risk = 0 for canceled rows**, even though they weren't on time.

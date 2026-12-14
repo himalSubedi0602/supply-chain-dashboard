@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 2 — Excel analysis
+**Current phase:** Phase 3 — Power Query cleaning
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -13,7 +13,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 |---|---|---|---|---|
 | 0 | Setup | 1 hr | ☑ Done | 2026-12-14 |
 | 1 | Data understanding (Python) | 2 hrs | ☑ Done | 2026-12-12 |
-| 2 | Excel analysis | 4 hrs | ☐ To Do | |
+| 2 | Excel analysis | 4 hrs | ☑ Done | 2026-12-14 |
 | 3 | Power Query cleaning | 4 hrs | ☐ To Do | |
 | 4 | Data model | 3 hrs | ☐ To Do | |
 | 5 | DAX measures | 5 hrs | ☐ To Do | |
@@ -31,6 +31,8 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 |---|---|---|---|---|---|
 | 1 | 2026-12-12 | | **Phase 0 started (Claude's part done).** Made the project folders, a private Python "toolbox", a data README, and made the .gitignore stricter. See *Phase 0 notes* below. | Himal: download the data, create GitHub repo, check Power BI | No |
 | 2 | 2026-12-12 | | **Phase 1 (Claude's part done).** Wrote and ran the profiling notebook, wrote the data dictionary, found 5 data-quality issues, saved a 5,000-row sample. See *Phase 1 notes* below. | Himal: read the notebook, agree/disagree with the 5 issues, make 3 decisions | No |
+| 3 | 2026-12-14 | | Power BI build test passed (Phase 0 done). **Phase 2 started:** Claude built the Excel workbook skeleton. | Himal: open workbook, check formulas, build 3 PivotTables + 2 charts + Findings | No |
+| 4 | 2026-12-14 | | **Phase 2 done.** Himal built 4 pivots, 2 charts and 3 findings in Excel; all numbers match Python. Found the extra-spaces problem along the way. | Phase 3: Power Query cleaning in Power BI web | No |
 
 ---
 
@@ -79,6 +81,44 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
 **Fix after feedback:** Himal found the data dictionary hard to read (one big table with 6 columns squeezed together). Rewrote it as small, narrow tables: first the 31 columns we keep, then the 22 we drop, grouped by *why*. Like sorting a messy drawer into labeled trays.
 
+### Phase 2 — Excel analysis (started 2026-12-14)
+**What Claude built, in simple words:** `excel/supply_chain_analysis.xlsx`, made by the script `python/02_build_excel.py` (so it can be rebuilt the same way any time).
+- **Data sheet:** the 5,000 sample rows as an Excel Table. Gray headers = data as it came. **Green headers = columns Excel calculates with formulas**, like a calculator built into the sheet:
+  - *Is Late* = 1 if the status says "Late delivery", else 0. Averaging 1s and 0s gives the late rate (e.g., 1,1,0,0 → average 0.5 = 50% late).
+  - *Shipping Delay Days* = real days − scheduled days.
+  - *Order Month*, *Order Year*, *In Trend Window* (Yes up to Sep 2017), *Is Canceled*.
+  - *Target On-Time %* uses **XLOOKUP**: like looking up a friend's phone number in a contact list. It takes the row's region, finds it in the Targets sheet, and brings back the target.
+- **Targets sheet:** the contact list for XLOOKUP: 23 regions, each with the 90% target from PLAN.md.
+- **Colors (conditional formatting):** late deliveries turn red, money-losing items turn orange. Like a teacher's red pen that marks mistakes automatically.
+- **Findings sheet:** empty, for Himal's 3 observations.
+
+**Small fix along the way:** the region "South of  USA" has a double space, so XLOOKUP wouldn't find "South of USA" in the list. We wrapped it in `TRIM()`, which squeezes extra spaces out. Like fixing a typo before searching a contact list.
+
+**Check (2026-12-14):** Himal opened the workbook in Excel for Mac. All formulas calculate, XLOOKUP shows 90% (no `#NAME?` error), and the red/orange colors appear. ✅
+
+**Pivot 1 (late rate by Shipping Mode) ✅ matches Python exactly:** First Class 100.0%, Same Day 47.8%, Second Class 79.1%, Standard Class 41.5%, total 58.7% (sample, canceled left out).
+- **Challenge on the way:** (1) The pivot first only grabbed column A (`Data!$A:$A`) because a whole column was selected. Fix: type the table name `OrdersSample`, so it always takes the whole table. (2) The first numbers were a bit low (First Class 94.8%, total 56.2%) because the "Is Canceled" filter was still on "All". *Simple version:* we were counting packages that never left the warehouse as "not late," which made delivery look better than it is. Setting the filter to "No" fixed it.
+
+**Pivot 2 (late rate by Region) ✅ matches Python** (23 regions, total 58.7%). Range: North Africa 46.4% (lowest) to Southern Africa 66.7% (highest).
+- **Himal's pivot revealed a hidden problem:** some names have invisible spaces at the end ("US Center ", "West of USA "). *Simple version:* "Toys" and "Toys " look the same to us but are different words to a computer, like two keys that look alike but only one opens the door. Checked the full data: this happens in 3 regions, 5 categories, 1 department and 4 product names. Fix in Phase 3: Power Query **Trim** on all text columns. Data dictionary and notebook updated.
+- **Watch out:** some regions have very few rows in the sample (Central Asia 16, Canada 29, Southern Africa 33), so their percentages can swing by chance.
+
+**Pivot 3 (sales & profit by Category) ✅ matches Python to the cent:** total profit $120,915.19 on net sales $925,155.55 (margin 13.1%). Top: Fishing $23,805, Cleats $14,663, Camping & Hiking $11,192. Bottom: Golf Shoes $0.42, Pet Supplies −$21, Hunting & Shooting −$59.
+- *Simple version of what it shows:* a few categories bring in most of the money. The top 8 of 50 categories make 80.5% of the profit. That's the "80/20 rule" (Pareto): like how a few players score most of a team's points.
+
+**Chart 1 (late rate by Shipping Mode, column chart) ✅** Title "First Class is late on every order", legend removed, axis capped at 100%.
+- **Challenge:** on Mac, Excel's chart buttons are small icons with no names, so "Column chart" was hard to find. Fix: hover over the icons in the Insert tab, or use Insert → Recommended Charts.
+- *Simple version of why we changed the title:* a chart title should say the answer, not just the topic, like a newspaper headline ("Team wins 3–0") instead of a label ("Football").
+
+**Chart 2 (monthly net sales line, Jan 2015 – Sep 2017) ✅** 33 months, matches Python (Jan 2015 $28,369; lowest Mar 2016 $22,195; highest Sep 2017 $30,542; average ~$26,100 a month in the sample).
+- *Simple version of what it shows:* sales go up and down a little each month but stay in the same band, like a heartbeat line. No big growth, no big drop. 2015 and 2016 had almost the same sales ($313k vs $312k in the sample).
+
+**Findings tab ✅** 3 findings, each = what I saw + a number + so what: (1) First Class late 100% vs Standard 41.5%; (2) shipping mode matters more than region (modes 41–100% late, regions 46–67%); (3) top 8 of 50 categories make ~80% of profit, Pet Supplies and Hunting & Shooting lose money.
+- **Challenge:** at first it wasn't clear what a "finding" is. *Simple version:* a finding is what you'd tell a friend about your chart in one or two sentences: what you saw, the number that proves it, and why it matters.
+- **Safety fix:** the Excel file is now hand-built work, so the build script (`02_build_excel.py`) now refuses to run if the file already exists. Otherwise it could erase the pivots and charts. Also: remember to **save (Cmd + S)**. Excel doesn't save by itself for local files.
+
+**Phase 2 done.** All 4 pivots and both charts were checked against Python and match.
+
 ---
 
 ## Data-quality issues found (Phase 1)
@@ -90,7 +130,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 4 | Country names are in Spanish (Estados Unidos, Francia, México; customer country "EE. UU.") | The map doesn't understand "Francia" | Replace with English names |
 | 5 | Confusing / duplicate columns: profit column is per item, not per order; 5 columns are exact copies; "Sales" is before discount | Two labels for one jar, and one label is wrong | Drop the copies; rename to Item Profit, Gross Sales, Net Sales |
 
-Also small: 4 columns are empty or always the same value (dropped); "South of  USA" has a double space (trim); 3 rows have customer address values shifted (column not used, so no fix).
+Also small: 4 columns are empty or always the same value (dropped); **extra spaces in text** in Region, Category, Department and Product names (found in Phase 2, see below; trim); 3 rows have customer address values shifted (column not used, so no fix).
 
 ---
 
@@ -120,4 +160,5 @@ Also small: 4 columns are empty or always the same value (dropped); "South of  U
 - **What is data profiling?** Checking the data before analyzing it: size, types, blanks, duplicates, and whether columns agree. My best example: the "Order Profit Per Order" column is actually profit per *item*. I proved it because the value differs between items of the same order in 70% of orders.
 - **Data-quality fix to explain in the interview (pick one):** canceled shipments. 7,754 rows were never delivered, but 4,423 of them look late by their dates. I left them out of the late rate, so the rate is 57.3% instead of a misleading 54.8%. (Same result whether you count item rows or whole orders: 2,855 of 65,752 orders were canceled.)
 - **How I got Power BI working on a Mac:** Power BI Desktop is Windows-only, so I used Power BI on the web with my university account (Free license). Creating a dataset from the "paste data" button failed silently, so I uploaded an Excel file instead and tested that I could write DAX and mark a date table in the browser.
+- **XLOOKUP:** `XLOOKUP(what to find, where to look, what to bring back, if not found)`. I used it to pull each region's on-time target from a lookup table, with `TRIM()` to fix a double-space typo in the data.
 - **What is a virtual environment?** A private toolbox of Python packages for one project, so it doesn't break or depend on other projects. 
