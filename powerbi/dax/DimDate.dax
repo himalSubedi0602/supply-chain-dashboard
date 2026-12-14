@@ -1,0 +1,14 @@
+-- DimDate: calendar table, one row per day from Jan 1, 2015 to Dec 31, 2018.
+-- Made in Power BI (Modeling > New table). Mark it as a Date table on the Date column.
+-- Full years (Jan 1 to Dec 31) so "same period last year" comparisons work.
+DimDate =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2015, 1, 1 ), DATE ( 2018, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & QUARTER ( [Date] ),
+    "Month Number", MONTH ( [Date] ),
+    "Month Name", FORMAT ( [Date], "mmm" ),
+    "Year Month", FORMAT ( [Date], "yyyy-mm" ),
+    -- Phase 1 decision: data after Sep 2017 is incomplete, so trends stop there
+    "In Trend Window", IF ( [Date] <= DATE ( 2017, 9, 30 ), "Yes", "No" )
+)

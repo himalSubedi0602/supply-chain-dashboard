@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 4 — Data model
+**Current phase:** Phase 5 — DAX measures
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -15,7 +15,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 1 | Data understanding (Python) | 2 hrs | ☑ Done | 2026-12-12 |
 | 2 | Excel analysis | 4 hrs | ☑ Done | 2026-12-14 |
 | 3 | Power Query cleaning | 4 hrs | ☑ Done | 2026-12-14 |
-| 4 | Data model | 3 hrs | ☐ To Do | |
+| 4 | Data model | 3 hrs | ☑ Done | 2026-12-14 |
 | 5 | DAX measures | 5 hrs | ☐ To Do | |
 | 6 | Dashboard | 5 hrs | ☐ To Do | |
 | 7 | Insights | 2 hrs | ☐ To Do | |
@@ -34,6 +34,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 3 | 2026-12-14 | | Power BI build test passed (Phase 0 done). **Phase 2 started:** Claude built the Excel workbook skeleton. | Himal: open workbook, check formulas, build 3 PivotTables + 2 charts + Findings | No |
 | 4 | 2026-12-14 | | **Phase 2 done.** Himal built 4 pivots, 2 charts and 3 findings in Excel; all numbers match Python. Found the extra-spaces problem along the way. | Phase 3: Power Query cleaning in Power BI web | No |
 | 5 | 2026-12-14 | | **Phase 3 done.** Power BI web couldn't run Power Query (needs paid capacity), so cleaning moved to Excel for Mac. Fixed encoding and the "gateway" error. Clean table FactOrders (180,519 × 35) loaded into `data/supply_chain_model.xlsx`; all 12 checks match Python. | Phase 4: build the star schema (dimension tables + relationships) | No |
+| 6 | 2026-12-14 | | **Phase 4 done.** Built the star schema: 5 tables in Excel Power Query, uploaded to Power BI web, DimDate made with DAX, 5 relationships. Slicer test matches Python. Found data issue #6 (markets take turns). | Phase 5: DAX measures | No |
 
 ---
 
@@ -136,6 +137,24 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
 **Phase 3 done.**
 
+### Phase 4 — Data model / star schema (started 2026-12-14)
+**The idea in simple words:** our one giant table repeats the same details thousands of times ("Fishing, Fan Shop" on every fishing row). We split it into **one main table + small lookup tables**, connected by ID numbers. Like a school attendance book that only writes the student number, plus a separate student list that says who number 42 is. Drawn out, it looks like a star: the main table in the middle, the lookup tables around it.
+- **FactOrders** (middle of the star): what happened. IDs, dates, money, days, late or not. 180,519 rows, 23 columns.
+- **DimProduct** (118 rows): product → category → department.
+- **DimCustomer** (20,652 rows): customer → segment.
+- **DimGeography** (167 rows): country → region → market. Its ID is "Country | Region" (e.g., "United States | West of USA"), because the US appears in 4 regions, so a country name alone isn't a unique ID.
+- **DimShipping** (4 rows): mode, promised days, and a sort order (fastest → slowest).
+- **DimDate** (calendar): made later in Power BI with DAX.
+- **How it's built:** the Phase 3 query is renamed **CleanOrders** and becomes the "prep table" (not loaded). The 5 new queries all start from it. Recipes are in `powerbi/power_query/`. Claude checked the expected row counts in Python first: every ID appears exactly once in its lookup table.
+- **Part 1 done in Excel ✅ (2026-12-14).** Himal renamed the old query to CleanOrders, built the 5 new queries with "Reference" + pasted recipes, loaded them, deleted the old 35-column sheet and the empty Sheet1, and saved. Claude checked the saved file: all row counts match, every ID is unique in its lookup table, every row in FactOrders finds its match in every lookup table, and totals are unchanged. The file shrank from 34 MB to 23 MB. *Simple version:* writing "Fishing, Fan Shop" once in a list instead of thousands of times saves a lot of paper.
+- **Small hiccups:** (1) the new sheet was called "FactOrders (2)" because the old sheet still had the name. Fixed by deleting the old sheet first, then renaming. (2) The first check showed the old file, because Excel hadn't saved yet. Lesson: always Cmd + S before checking.
+- **Part 2A done in Power BI web ✅.** Uploaded the workbook to My workspace. Power BI connected 4 lookup tables to FactOrders **by itself**, because the ID columns have the same names (Customer Id, Product Id, Geo Key, Shipping Mode). All 4 are correct: many-to-one, active, one-direction filtering. *Simple version:* "many-to-one" means one product in the list matches many sales rows, like one student matching many days in the attendance book. "One direction" means picking a product filters the sales, not the other way round.
+- **Part 2B–2D done ✅ (with help from a second Claude chat).** Made **DimDate** with DAX (it hung once; a page refresh fixed it), marked it as the date table, and connected FactOrders[Order Date] → DimDate[Date]. Test report: Sum of Net Sales card + Market slicer + Year slicer. Every value matches Python: total 33.05M, Europe 9.77M, 2015/16/17/18 = 11.09M / 11.06M / 10.61M / 0.30M. **Slicers filter correctly, so Phase 4 is done.** The report also saved fine on the Free license.
+- **Limit found:** "Sort by column" isn't available in the browser, so month names would sort A→Z. Workaround: use "Year Month" (2016-03), which sorts correctly.
+- **🔍 BIG discovery (data-quality issue #6): the markets take turns.** The helper noticed Europe 2016 was only $684K vs $9.77M total. Checking month by month: in **26 of 37 months only ONE market has any orders**. LATAM sells Jan–May 2015, then Europe Jun–Oct 2015, then Pacific Asia Oct 2015–Mar 2016, then USCA Apr–Jul 2016, then all 5 markets at once Aug 2016–Jan 2017, then it repeats. Africa only appears Aug 2016–Jan 2017. *Simple version:* it's like a school where only one class comes to school each month. You can't say "Class A got better this year" if Class A was only there in March. This confirms the data is computer-generated. **What it means for us:** (1) **don't** compare markets or regions over time (no "Europe grew X%" claims); (2) totals over time are OK; (3) late rates and profit by market/region/mode are still fine because they don't depend on time; (4) say it under Limitations. Full write-up: `powerbi/DATA_MODEL.md`.
+
+**Phase 4 done.**
+
 ---
 
 ## Data-quality issues found (Phase 1)
@@ -146,6 +165,8 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 3 | Data changes shape from Oct 2017: 1 item per order, only 8–20 products (normally ~40–50), sales falling | Like a diary where the last pages are half torn out: it would look like business crashed | Show trends Jan 2015 – Sep 2017, or clearly mark the last 4 months |
 | 4 | Country names are in Spanish (Estados Unidos, Francia, México; customer country "EE. UU.") | The map doesn't understand "Francia" | Replace with English names |
 | 5 | Confusing / duplicate columns: profit column is per item, not per order; 5 columns are exact copies; "Sales" is before discount | Two labels for one jar, and one label is wrong | Drop the copies; rename to Item Profit, Gross Sales, Net Sales |
+
+| 6 | **Markets take turns over time:** in 26 of 37 months only one market has orders (found in Phase 4) | Like a school where only one class attends each month | No fix possible (it's how the data was generated). Don't compare markets/regions across time; mention under Limitations |
 
 Also small: 4 columns are empty or always the same value (dropped); **extra spaces in text** in Region, Category, Department and Product names (found in Phase 2, see below; trim); 3 rows have customer address values shifted (column not used, so no fix).
 
@@ -180,5 +201,7 @@ Also small: 4 columns are empty or always the same value (dropped); **extra spac
 - **Why Power Query ran in Excel, not Power BI:** Power BI Desktop is Windows-only, and the web version's Power Query (Dataflows) needs a paid Fabric capacity. Excel's Power Query is the same engine and M language, so I cleaned there and loaded the result into Power BI web.
 - **Power Query in one sentence:** a recorded cleaning recipe. Each step is saved, so pressing Refresh repeats all of them on new data. Mine had 14 steps: encoding, drop 22 columns, set types, trim spaces, translate countries with a lookup (merge), rename, add helper columns, remove duplicates.
 - **My data-quality fix story #2:** the region names had invisible trailing spaces ("US Center "). I spotted it in an Excel pivot, checked the full data in Python (13 values affected), and fixed it in Power Query by trimming every text column.
+- **Star schema in one breath:** one fact table (FactOrders, 180,519 sales rows with IDs and numbers) surrounded by 5 dimension tables (Product, Customer, Geography, Shipping, Date) that hold the descriptions. Connected many-to-one, single direction. Why: no repeated details, slicers filter everything, and time formulas need a proper calendar. Tricky bit: the US has 4 regions, so geography needed a combined key (Country | Region).
+- **Data surprise I caught by checking a number that looked odd:** Europe's 2016 sales were tiny compared with its total. Digging in, I found the markets take turns: most months only one market has orders. So I don't compare markets over time; I compare them on rates (late %, margin) instead.
 - **XLOOKUP:** `XLOOKUP(what to find, where to look, what to bring back, if not found)`. I used it to pull each region's on-time target from a lookup table, with `TRIM()` to fix a double-space typo in the data.
 - **What is a virtual environment?** A private toolbox of Python packages for one project, so it doesn't break or depend on other projects. 

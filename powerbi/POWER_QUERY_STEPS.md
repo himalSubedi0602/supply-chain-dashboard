@@ -2,7 +2,26 @@
 
 **Input:** `data/DataCoSupplyChainDataset.csv`: 180,519 rows × 53 columns, raw.
 **Output:** query **FactOrders**: 180,519 rows × 35 columns, clean. It is loaded into `data/supply_chain_model.xlsx`.
-**Recipe:** [`power_query/FactOrders.pq`](power_query/FactOrders.pq) (M code). Paste it into the Power Query Advanced Editor.
+**Recipe:** [`power_query/CleanOrders.pq`](power_query/CleanOrders.pq) (M code). Paste it into the Power Query Advanced Editor. (Named FactOrders in Phase 3; renamed CleanOrders in Phase 4, when it became the staging table for the star schema.)
+
+## The cleaning in plain words
+Think of the raw data as a big messy notebook someone handed you. Cleaning gets it ready so the numbers can be trusted.
+
+1. **Read it in the right alphabet.** The file stores "é" and "ñ" in an old format. Without saying which one, "México" becomes "M�xico".
+2. **Use the first line as headings.** Line 1 holds the column names, not data.
+3. **Throw out 22 columns:** 6 copies, 5 private (names, emails, passwords, streets), 3 empty or useless, and 8 not needed for our questions.
+4. **Say what kind of thing each column is.** "1/31/2018" looked like words, not a date, so the computer couldn't group by month. Now each column is labeled as a date, money, a whole number or text.
+5. **Cut off invisible extra spaces.** "US Center " and "US Center" look the same to us but are two different places to a computer. (Found in an Excel pivot in Phase 2.)
+6. **Translate countries to English.** "Francia" → France. A lookup list of all 164 countries, like XLOOKUP, so the map understands them.
+7. **Give columns honest names.** "Order Profit Per Order" was really per item → **Item Profit**. Sales before discount → **Gross Sales**. After discount → **Net Sales**.
+8. **Add helper columns:** Order Date and Ship Date (no time), Order Year, Order Month, Shipping Delay Days (actual − promised; positive = late), and Is Canceled (1/0, so canceled orders can be left out of the late rate).
+9. **Safety checks.** Remove rows with no ID and repeated rows. There were none, but the recipe guards against them.
+10. **Tidy up.** Sensible column order, sorted by date.
+
+**Result:** 53 messy columns → 35 clean ones. All 180,519 rows kept, and totals match the raw file to the cent.
+**Why Power Query:** every step is recorded like a recipe. When new data arrives, **Refresh** repeats them all automatically.
+
+**Interview version:** *"I used Power Query to fix the text encoding, drop 22 unneeded or private columns, set data types, trim hidden spaces, translate country names with a lookup, rename misleading columns, and add helper columns like delay days and a canceled flag. Then I checked the totals against the raw file."*
 
 ## Where it runs and why
 Power BI Desktop is Windows-only. On a Free license, Power BI on the web cannot run Power Query: Dataflow Gen2 needs a paid Fabric capacity, and Dataflow Gen1 is not offered. So the cleaning runs in **Power Query inside Excel for Mac**. That is the same engine and the same M language as Power BI. The clean table is then loaded into Power BI on the web.
