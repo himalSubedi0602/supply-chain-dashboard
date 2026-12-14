@@ -2,6 +2,9 @@
 # Ignore every CSV in data/ except the small sample we make in Phase 1
 data/*.csv
 !data/sample_5000.csv
+!data/country_names.csv
+# Cleaned full-data workbooks (large, built from the raw data)
+data/*.xlsx
 data/*.zip
 data/raw/
 

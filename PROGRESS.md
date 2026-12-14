@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 3 — Power Query cleaning
+**Current phase:** Phase 4 — Data model
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -14,7 +14,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 0 | Setup | 1 hr | ☑ Done | 2026-12-14 |
 | 1 | Data understanding (Python) | 2 hrs | ☑ Done | 2026-12-12 |
 | 2 | Excel analysis | 4 hrs | ☑ Done | 2026-12-14 |
-| 3 | Power Query cleaning | 4 hrs | ☐ To Do | |
+| 3 | Power Query cleaning | 4 hrs | ☑ Done | 2026-12-14 |
 | 4 | Data model | 3 hrs | ☐ To Do | |
 | 5 | DAX measures | 5 hrs | ☐ To Do | |
 | 6 | Dashboard | 5 hrs | ☐ To Do | |
@@ -33,6 +33,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 2 | 2026-12-12 | | **Phase 1 (Claude's part done).** Wrote and ran the profiling notebook, wrote the data dictionary, found 5 data-quality issues, saved a 5,000-row sample. See *Phase 1 notes* below. | Himal: read the notebook, agree/disagree with the 5 issues, make 3 decisions | No |
 | 3 | 2026-12-14 | | Power BI build test passed (Phase 0 done). **Phase 2 started:** Claude built the Excel workbook skeleton. | Himal: open workbook, check formulas, build 3 PivotTables + 2 charts + Findings | No |
 | 4 | 2026-12-14 | | **Phase 2 done.** Himal built 4 pivots, 2 charts and 3 findings in Excel; all numbers match Python. Found the extra-spaces problem along the way. | Phase 3: Power Query cleaning in Power BI web | No |
+| 5 | 2026-12-14 | | **Phase 3 done.** Power BI web couldn't run Power Query (needs paid capacity), so cleaning moved to Excel for Mac. Fixed encoding and the "gateway" error. Clean table FactOrders (180,519 × 35) loaded into `data/supply_chain_model.xlsx`; all 12 checks match Python. | Phase 4: build the star schema (dimension tables + relationships) | No |
 
 ---
 
@@ -119,6 +120,22 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
 **Phase 2 done.** All 4 pivots and both charts were checked against Python and match.
 
+### Phase 3 — Power Query cleaning (started 2026-12-14)
+**First question: where can Power Query run?** Himal chose to try Power BI web first, with Excel for Mac as the backup.
+- **Try 1, Dataflow Gen2 ❌:** error "not supported in the SharedOnPremium SKU. Assign a supported SKU capacity." *Simple version:* Dataflow Gen2 needs a paid "engine room" (Fabric capacity) behind the workspace. Our free My workspace doesn't have one, like trying to run a dishwasher in a house with no water pipes.
+- **Try 2, Dataflow Gen1 ❌:** not offered in the New item list at all.
+- **Try 3, Power Query inside a semantic model:** skipped. The Upload button had moved, and even if it worked, our 96 MB CSV would need OneDrive first. Too much risk for a 4-hour phase.
+- **✅ Decision (2026-12-14): clean the data with Power Query in Excel for Mac.** Then upload the clean file to Power BI web for the model, DAX and dashboard (Phases 4–6). *Simple version:* the web kitchen had no stove, so we cook at home (Excel) and bring the finished dish to the party (Power BI). It's the same Power Query and the same recipe language (M), so the skill is identical.
+- **Power Query works in Excel for Mac ✅.** Data → Get Data → Text/CSV opened the Power Query Editor.
+- **Claude wrote the cleaning recipe** (`powerbi/power_query/FactOrders.pq`, 11 steps) and a Spanish → English list of all 164 countries (`data/country_names.csv`).
+- **Challenge 1, letters would break:** the recipe Excel made by itself didn't say how the file's letters are stored, so "México" would have become "M�xico". *Simple version:* like reading a letter written in a different alphabet. We told Power Query which alphabet to use (Encoding 1252 = latin-1).
+- **Challenge 2, "An on-premises data gateway is required to connect":** Excel for Mac can only open a file if its full address is written out in one piece, and only one file per recipe. Our first recipe glued the address together from two parts and also opened a second file (the country list). *Simple version:* the guard only lets in visitors whose full name is on the list. Fix: wrote the full path, and typed the country list right into the recipe. ✅ No errors after that.
+- **Loaded and checked ✅.** Named the query `FactOrders`, loaded 180,519 rows into `data/supply_chain_model.xlsx` (34 MB, kept off GitHub). Claude opened the saved file and checked it against Python: same row count, same totals to the cent (Net Sales $33,054,402.38, Item Profit $3,966,902.97), 98,977 late, 7,754 canceled, no duplicates, no blanks, all 164 countries in English, no extra spaces left. *Simple version:* we weighed the groceries before and after washing them, and nothing fell out of the bag.
+- **Documented** every step in `powerbi/POWER_QUERY_STEPS.md`.
+- Small note: the workbook also has an empty "Sheet1". Harmless, can be deleted.
+
+**Phase 3 done.**
+
 ---
 
 ## Data-quality issues found (Phase 1)
@@ -160,5 +177,8 @@ Also small: 4 columns are empty or always the same value (dropped); **extra spac
 - **What is data profiling?** Checking the data before analyzing it: size, types, blanks, duplicates, and whether columns agree. My best example: the "Order Profit Per Order" column is actually profit per *item*. I proved it because the value differs between items of the same order in 70% of orders.
 - **Data-quality fix to explain in the interview (pick one):** canceled shipments. 7,754 rows were never delivered, but 4,423 of them look late by their dates. I left them out of the late rate, so the rate is 57.3% instead of a misleading 54.8%. (Same result whether you count item rows or whole orders: 2,855 of 65,752 orders were canceled.)
 - **How I got Power BI working on a Mac:** Power BI Desktop is Windows-only, so I used Power BI on the web with my university account (Free license). Creating a dataset from the "paste data" button failed silently, so I uploaded an Excel file instead and tested that I could write DAX and mark a date table in the browser.
+- **Why Power Query ran in Excel, not Power BI:** Power BI Desktop is Windows-only, and the web version's Power Query (Dataflows) needs a paid Fabric capacity. Excel's Power Query is the same engine and M language, so I cleaned there and loaded the result into Power BI web.
+- **Power Query in one sentence:** a recorded cleaning recipe. Each step is saved, so pressing Refresh repeats all of them on new data. Mine had 14 steps: encoding, drop 22 columns, set types, trim spaces, translate countries with a lookup (merge), rename, add helper columns, remove duplicates.
+- **My data-quality fix story #2:** the region names had invisible trailing spaces ("US Center "). I spotted it in an Excel pivot, checked the full data in Python (13 values affected), and fixed it in Power Query by trimming every text column.
 - **XLOOKUP:** `XLOOKUP(what to find, where to look, what to bring back, if not found)`. I used it to pull each region's on-time target from a lookup table, with `TRIM()` to fix a double-space typo in the data.
 - **What is a virtual environment?** A private toolbox of Python packages for one project, so it doesn't break or depend on other projects. 
