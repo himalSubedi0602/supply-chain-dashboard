@@ -24,7 +24,7 @@ Think of the raw data as a big messy notebook someone handed you. Cleaning gets 
 **Interview version:** *"I used Power Query to fix the text encoding, drop 22 unneeded or private columns, set data types, trim hidden spaces, translate country names with a lookup, rename misleading columns, and add helper columns like delay days and a canceled flag. Then I checked the totals against the raw file."*
 
 ## Where it runs and why
-Power BI Desktop is Windows-only. On a Free license, Power BI on the web cannot run Power Query: Dataflow Gen2 needs a paid Fabric capacity, and Dataflow Gen1 is not offered. So the cleaning runs in **Power Query inside Excel for Mac**. That is the same engine and the same M language as Power BI. The clean table is then loaded into Power BI on the web.
+Power BI Desktop is Windows-only. On the web with a Free license, Dataflow Gen2 needs a paid Fabric capacity and Dataflow Gen1 was not offered. (The web model editor does have a **Transform data** button, noticed later in Phase 5. We have not tested it.) We chose the route we knew would work: the cleaning runs in **Power Query inside Excel for Mac**. That is the same engine and the same M language as Power BI. The clean table is then loaded into Power BI on the web.
 
 ## The steps
 | No. | Applied step | What it does | Why |
