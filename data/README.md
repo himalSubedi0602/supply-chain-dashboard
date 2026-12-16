@@ -10,7 +10,11 @@
 
 **Not in this repo:** the raw CSV is too large and belongs to its authors. Download it and put it in this `data/` folder; `.gitignore` keeps it out of git.
 
-**License:** see the source page (Mendeley lists the license for the dataset). Credit the original authors when sharing.
+**License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as listed on the original Mendeley Data page. (The Kaggle copy says CC0: Public Domain. We follow the original, stricter license.)
+
+**Credit:** Constante, Fabian; Silva, Fernando; Pereira, António (2019), "DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS", Mendeley Data, V5, doi: [10.17632/8gx2fvg2k6.5](https://doi.org/10.17632/8gx2fvg2k6.5)
+
+**Changes we made:** removed unused and duplicate columns, trimmed extra spaces, translated country names to English, renamed columns, and added helper columns. `sample_5000.csv` is a random sample of the data.
 
 **In this repo:**
 - `DATA_DICTIONARY.md` — what each column means and whether we keep it (Phase 1)

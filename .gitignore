@@ -7,6 +7,8 @@ data/*.csv
 data/*.xlsx
 data/*.zip
 data/raw/
+# Power BI file (holds a copy of the cleaned data). Kept off GitHub for now, add later
+powerbi/*.pbix
 
 # Secrets and local settings
 .env

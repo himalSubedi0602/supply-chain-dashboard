@@ -18,7 +18,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 4 | Data model | 3 hrs | ☑ Done | 2026-12-14 |
 | 5 | DAX measures | 5 hrs | ☑ Done | 2026-12-15 |
 | 6 | Dashboard | 5 hrs | ☑ Done | 2026-12-15 |
-| 7 | Insights | 2 hrs | ☐ To Do | |
+| 7 | Insights | 2 hrs | ◐ Doing | |
 | 8 | Word report + PowerPoint | 4 hrs | ☐ To Do | |
 | 9 | Publish | 1 hr | ☐ To Do | |
 
@@ -182,7 +182,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 - **Suggested: no drill-through page.** PLAN.md lists one under polish, but GOAL.md says no more than 3 pages. The Decomposition Tree already lets people dig into one region.
 - **Idea for Phase 7 findings:** 18.7% of item rows lose money, $3.88M in total, even though only 3 products lose money overall. *Like a lemonade stand that loses money on 1 in 5 cups but still earns overall.*
 - **Finished (2026-12-15).** All 3 pages have a note saying the titles describe all years and markets together, and products that lose money are red. Final pictures: `overview.png`, `delivery.png` and `product_profit.png` in `powerbi/screenshots/`.
-- **Backup file:** not confirmed yet whether Power BI lets us download the report.
+- **Backup file:** the download worked (2026-12-16). It's a 5.5 MB `.pbix` file in `powerbi/`. It holds a copy of the cleaned data inside, so we checked the license first (2026-12-16). The original page says CC BY 4.0: you may share the data if you credit the authors and say what you changed. *Like borrowing a friend's recipe: fine to share, but say whose it is.* The Kaggle copy says CC0 (no credit needed), but we follow the original. Credit is in `data/README.md`. **Himal's decision (2026-12-16):** keep the file off GitHub for now and add it later. It's on the "do not pack" list (`.gitignore`), so it can't slip in by accident. **Before adding it:** check that the Power BI file shows no personal details, such as an email in its data source.
 
 **Challenges:**
 - **The building tools were missing.** A new report showed only the Filters pane and an empty page. *Like opening a toolbox and finding only one drawer.* The browser assistant got the Visualizations and Data panes showing, and building could start.
@@ -190,6 +190,14 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 - **Titles don't change when you use a slicer.** With 2016 selected, the title still says "Only 3 products lose money overall", but no product lost money in 2016. *Like a sign saying "It's raining" that stays up when the sun comes out.* Fix: a small note on each page saying the titles describe all years together.
 - **The Year slicer stayed a slider.** The browser assistant couldn't change it to a list. It still works: drag both ends to 2016 to see only 2016.
 
+
+### Phase 7 — Insights (started 2026-12-16)
+**In simple words:** the dashboard shows the numbers. Now we say what they mean and what to do about them, like a doctor who reads the test results and then gives advice. The draft is in `report/FINDINGS.md`.
+- **Himal's ideas:** promise First Class in 2 days instead of 1; protect the 8 best products and review the weakest ones; look at the products that lose money.
+- **We tested the ideas against the data.** The first two hold up. With a 2-day promise and the same delivery times, on-time delivery would go from 42.7% to 58.0%.
+
+**Challenge:**
+- **"Cut the products that lose the most" would backfire.** The 8 products with the biggest losses are also the 8 that earn the most, because they sell the most. Every one of them loses money on about 19% of sales. *Like closing a lemonade stand's busiest table because it spills the most cups: it also sells the most cups.* Better idea: look at the 6,301 worst sales first, because they make up 53% of all losses.
 
 ---
 
@@ -371,5 +379,19 @@ It lines products up from most to least profit, with a line adding up the share.
 <summary><b>18. What happens to your chart titles when someone uses a slicer?</b></summary>
 
 The numbers change, but the titles are fixed text. For example, 3 products lose money across all years, but none do in 2016. So a title can become wrong, and a note on the page should say that titles describe all years together.
+
+</details>
+
+<details>
+<summary><b>19. What would you recommend about First Class shipping?</b></summary>
+
+Change the promise from 1 day to 2. All 9,602 First Class orders took exactly 2 days, so this is likely easier than speeding up the process. On-time delivery would rise from 42.7% to 58.0%. But packages wouldn't arrive any sooner, so I'd first check how customers feel about a 2-day promise.
+
+</details>
+
+<details>
+<summary><b>20. Tell me about a time the data changed your mind.</b></summary>
+
+I first thought the company should cut the products that lose money most often. Checking the data showed that the 8 products with the biggest losses are also the 8 that earn the most. So I changed my recommendation: review the 6,301 worst sales for pricing mistakes or unusual costs.
 
 </details>
