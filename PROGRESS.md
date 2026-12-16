@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 7 — Insights
+**Current phase:** Phase 9 — Publish
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -18,8 +18,8 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 4 | Data model | 3 hrs | ☑ Done | 2026-12-14 |
 | 5 | DAX measures | 5 hrs | ☑ Done | 2026-12-15 |
 | 6 | Dashboard | 5 hrs | ☑ Done | 2026-12-15 |
-| 7 | Insights | 2 hrs | ◐ Doing | |
-| 8 | Word report + PowerPoint | 4 hrs | ☐ To Do | |
+| 7 | Insights | 2 hrs | ☑ Done | 2026-12-16 |
+| 8 | Word report + PowerPoint | 4 hrs | ☑ Done | 2026-12-16 |
 | 9 | Publish | 1 hr | ☐ To Do | |
 
 Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
@@ -37,6 +37,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 6 | 2026-12-14 | | **Phase 4 done.** Built the star schema: 5 tables in Excel Power Query, uploaded to Power BI web, DimDate made with DAX, 5 relationships. Slicer test matches Python. Found data issue #6 (markets take turns). | Phase 5: DAX measures | No |
 | 7 | 2026-12-15 | | **Phase 5 done.** Built 16 DAX measures in Power BI web (money, delivery, time, targets and ranking). All match Python. Added 13 interview practice questions. | Phase 6: build the 3-page dashboard | No |
 | 8 | 2026-12-15 | | **Phase 6 done.** Built the 3-page dashboard in Power BI web and added one measure (17 now). Numbers match Python. Final screenshots saved. | Phase 7: write 3–5 findings with recommendations | No |
+| 9 | 2026-12-16 | | **Phase 7 done.** 4 findings, each with a number and a recommendation, in `report/FINDINGS.md`. Checked the dataset license (CC BY 4.0) and added credit. **Phase 8 started:** Claude drafted the report and slides. **Phase 8 done:** Himal checked and approved both, and both have PDF copies. | Phase 9: finish the README, retake `overview.png`, privacy check, go public | No |
 
 ---
 
@@ -198,6 +199,15 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
 **Challenge:**
 - **"Cut the products that lose the most" would backfire.** The 8 products with the biggest losses are also the 8 that earn the most, because they sell the most. Every one of them loses money on about 19% of sales. *Like closing a lemonade stand's busiest table because it spills the most cups: it also sells the most cups.* Better idea: look at the 6,301 worst sales first, because they make up 53% of all losses.
+
+### Phase 8 — Word report + PowerPoint (started 2026-12-16)
+**In simple words:** now we tell the story to other people. The report is a one-page letter, and the slides are for talking out loud.
+- **Claude made the drafts** with `python/03_build_report_and_deck.py`: `report/findings_report.docx` and `presentation/capstone_deck.pptx` (6 slides with speaker notes). The script won't overwrite them, so Himal's edits are safe.
+- **Himal's part:** open both, change the wording to sound natural, practice, and export both as PDF.
+
+**Challenge:**
+- **The slides wouldn't open on the Mac.** The Python tool that made them left one line out of the file's "table of contents", the line that says where the speaker notes are. *Like a book with a chapter missing from its contents page: some readers shrug, but Apple's apps got stuck.* We tested simpler versions until we found the cause, then added the missing line. We also changed the font from Calibri to Arial, which Macs and Windows both have. Keynote now opens the slides.
+- **Word wouldn't save a PDF from a script.** The save command failed each time, so we made the PDF with Pages (Apple's version of Word) instead. *Like a stuck door: we used the other door.* Word confirmed the report is one page.
 
 ---
 
