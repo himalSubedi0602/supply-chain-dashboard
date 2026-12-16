@@ -2,7 +2,7 @@
 
 Update this at the end of every work session (2 minutes). Agents update it too.
 
-**Current phase:** Phase 6 — Dashboard
+**Current phase:** Phase 7 — Insights
 **Start date:** 2026-12-12
 **Target finish:** Day 10 · **Hard stop:** Day 14
 
@@ -17,7 +17,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 3 | Power Query cleaning | 4 hrs | ☑ Done | 2026-12-14 |
 | 4 | Data model | 3 hrs | ☑ Done | 2026-12-14 |
 | 5 | DAX measures | 5 hrs | ☑ Done | 2026-12-15 |
-| 6 | Dashboard | 5 hrs | ☐ To Do | |
+| 6 | Dashboard | 5 hrs | ☑ Done | 2026-12-15 |
 | 7 | Insights | 2 hrs | ☐ To Do | |
 | 8 | Word report + PowerPoint | 4 hrs | ☐ To Do | |
 | 9 | Publish | 1 hr | ☐ To Do | |
@@ -36,6 +36,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 5 | 2026-12-14 | | **Phase 3 done.** Dataflows in Power BI web need paid capacity, so cleaning moved to Excel for Mac. Fixed encoding and the "gateway" error. Clean table FactOrders (180,519 × 35) loaded into `data/supply_chain_model.xlsx`; all 12 checks match Python. | Phase 4: build the star schema (dimension tables + relationships) | No |
 | 6 | 2026-12-14 | | **Phase 4 done.** Built the star schema: 5 tables in Excel Power Query, uploaded to Power BI web, DimDate made with DAX, 5 relationships. Slicer test matches Python. Found data issue #6 (markets take turns). | Phase 5: DAX measures | No |
 | 7 | 2026-12-15 | | **Phase 5 done.** Built 16 DAX measures in Power BI web (money, delivery, time, targets and ranking). All match Python. Added 13 interview practice questions. | Phase 6: build the 3-page dashboard | No |
+| 8 | 2026-12-15 | | **Phase 6 done.** Built the 3-page dashboard in Power BI web and added one measure (17 now). Numbers match Python. Final screenshots saved. | Phase 7: write 3–5 findings with recommendations | No |
 
 ---
 
@@ -168,6 +169,28 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
 **Phase 5 done.**
 
+### Phase 6 — Dashboard (started 2026-12-15)
+**In simple words:** until now we prepared the ingredients. Now we put them on 3 plates (pages): how the business is doing, why deliveries are late, and what makes or loses money. Himal builds every visual in Power BI web; Claude works out the right numbers in Python to compare.
+- **Page 1 answers to compare (Python, no filters):** sales $33.05M, profit $3.97M, margin 12.0%, on-time 42.7%, average delay 0.57 days.
+- **Page 1 built and checked (2026-12-15).** Himal built it with help from a browser assistant. All 5 cards match Python, both with no filters and with 2016 selected. The map and the 3 slicers work. Full list of visuals and numbers: `powerbi/DASHBOARD.md`.
+- **Page 1 tidied (2026-12-15).** Himal lined up the cards, slicers and charts. All 33 months now show without scrolling, the last card's label is no longer cut off, and the note about Sep 2017 is at the bottom. Small touch-ups left for the final polish: a bigger page title, and a map title that fits on one line.
+- **Page 2 built and checked (2026-12-15).** It shows why orders are late. Every number visible in the screenshot matches Python: the gap (−47.3%), the late rates by shipping mode, and the region totals. Key influencers says First Class is 2.03 times and Second Class 1.52 times as likely to be late (Python: about 2.0 and 1.5). *In simple words: how you ship matters a lot, where you ship matters a little.*
+- **Page 2 touch-ups left:** make "late" red, show the missing Standard Class labels, and leave First Class selected in Key influencers.
+- **Screenshots saved along the way** in `powerbi/screenshots/progress/`, from the first Excel charts to the finished pages. They show how the project grew.
+- **Page 2 touched up (2026-12-15).** Late is now red, the Standard Class labels show (40.2% early, 39.8% late, 20.0% on time), and Key influencers explains First Class.
+- **Page 3 built and checked (2026-12-15).** It shows where the profit comes from. Himal added one new measure, Cumulative Profit % (17 measures now). The reported values match Python for all years, and the screenshot matches Python for 2016.
+- **Suggested: no drill-through page.** PLAN.md lists one under polish, but GOAL.md says no more than 3 pages. The Decomposition Tree already lets people dig into one region.
+- **Idea for Phase 7 findings:** 18.7% of item rows lose money, $3.88M in total, even though only 3 products lose money overall. *Like a lemonade stand that loses money on 1 in 5 cups but still earns overall.*
+- **Finished (2026-12-15).** All 3 pages have a note saying the titles describe all years and markets together, and products that lose money are red. Final pictures: `overview.png`, `delivery.png` and `product_profit.png` in `powerbi/screenshots/`.
+- **Backup file:** not confirmed yet whether Power BI lets us download the report.
+
+**Challenges:**
+- **The building tools were missing.** A new report showed only the Filters pane and an empty page. *Like opening a toolbox and finding only one drawer.* The browser assistant got the Visualizations and Data panes showing, and building could start.
+- **A filter went in the wrong box.** The "stop at Sep 2017" filter was meant only for the line chart, but it landed in "Filters on all pages". The cards dropped to $30.77M sales and $3.69M profit. *Like putting a "no sugar" sign on the whole kitchen when you meant one cup.* Moving it to "Filters on this visual" brought back $33.05M and $3.97M. We caught it because we had the right answers written down first.
+- **Titles don't change when you use a slicer.** With 2016 selected, the title still says "Only 3 products lose money overall", but no product lost money in 2016. *Like a sign saying "It's raining" that stays up when the sun comes out.* Fix: a small note on each page saying the titles describe all years together.
+- **The Year slicer stayed a slider.** The browser assistant couldn't change it to a list. It still works: drag both ends to 2016 to see only 2016.
+
+
 ---
 
 ## Data-quality issues found (Phase 1)
@@ -202,7 +225,7 @@ Also small: 4 columns are empty or always the same value (dropped); **extra spac
 ---
 
 ## Parking Lot (good ideas, NOT for this project)
-- 
+- **After the project is finished:** make a Claude artifact (a shareable page) that explains the whole project with screenshots. Material: this file, `powerbi/DASHBOARD.md` and `powerbi/screenshots/`.
 
 ---
 
@@ -316,3 +339,37 @@ AI wrote the Python checks and the Power Query recipes, suggested the DAX formul
 
 </details>
 
+<details>
+<summary><b>14. In Power BI, what is the difference between a filter on a visual, on a page, and on all pages?</b></summary>
+
+It's how far the filter reaches: one chart, one page, or the whole report. I once put a date filter on all pages by mistake, and total sales dropped from $33.05M to $30.77M. I noticed because the card no longer matched my checked number, and moved the filter to the line chart only.
+
+</details>
+
+<details>
+<summary><b>15. Why not use "Days Real" to explain why orders are late?</b></summary>
+
+Because it already contains the answer. Late means the real days were more than the promised days. *Like predicting who won a game by looking at the final score.* I only use things known before shipping, such as shipping mode, market and product category. This mistake is called data leakage.
+
+</details>
+
+<details>
+<summary><b>16. Does the Key influencers visual prove what causes late orders?</b></summary>
+
+No. It shows which groups go together with more late orders, not why. First Class is linked to being late, but the data doesn't say what goes wrong in that process.
+
+</details>
+
+<details>
+<summary><b>17. What is a Pareto chart, and what did yours show?</b></summary>
+
+It lines products up from most to least profit, with a line adding up the share. 8 of 118 products make about 85% of the profit. *Like a team where a few players score most of the points.*
+
+</details>
+
+<details>
+<summary><b>18. What happens to your chart titles when someone uses a slicer?</b></summary>
+
+The numbers change, but the titles are fixed text. For example, 3 products lose money across all years, but none do in 2016. So a title can become wrong, and a note on the page should say that titles describe all years together.
+
+</details>

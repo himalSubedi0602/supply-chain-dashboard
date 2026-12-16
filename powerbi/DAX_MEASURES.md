@@ -10,7 +10,7 @@ That "what am I looking at right now" is called **filter context**.
 
 **Why measures instead of calculating inside each chart?** One source of truth. "Profit Margin %" is defined once, so every chart, card and page uses the same math and can never disagree.
 
-## The measures (all 16 built and checked)
+## The measures (all 17 built and checked)
 | No. | Measure | Plain meaning |
 |---|---|---|
 | 1 | Total Sales | Money received (Net Sales, after discount) |
@@ -29,6 +29,7 @@ That "what am I looking at right now" is called **filter context**.
 | 14 | Product Profit Rank | 1 = most profitable product |
 | 15 | On-Time Target | 90%, the company goal (assumption from PLAN.md) |
 | 16 | On-Time Gap | How far we are from the 90% goal |
+| 17 | Cumulative Profit % | Share of all profit, adding products up from the best one down |
 
 **Changed from PLAN.md, because of the Phase 1 decisions:**
 - Total Sales uses **Net Sales** (after discount), not Sales (before discount).
@@ -152,6 +153,34 @@ IF (
 | On-Time Gap | −47.3 points | −0.4731 ✅ |
 | Product Profit Rank 1 | Field & Stream Sportsman 16 Gun Fire Safe, 756,220.77 | same ✅ |
 | Product Profit Rank 118 | SOLE E35 Elliptical, −965.12 | same ✅ |
+
+## Group 5: Pareto (added in Phase 6)
+Needed for the Pareto chart on page 3. It's a new measure, so the tables and relationships don't change.
+```DAX
+Cumulative Profit % =
+// Share of all profit made by this product plus every product that earns more
+VAR ThisProfit = [Total Profit]
+VAR AllProducts =
+    ADDCOLUMNS ( ALL ( DimProduct[Product Name] ), "@Profit", [Total Profit] )
+VAR RunningProfit =
+    SUMX ( FILTER ( AllProducts, [@Profit] >= ThisProfit ), [@Profit] )
+VAR AllProfit =
+    SUMX ( AllProducts, [@Profit] )
+RETURN
+    IF (
+        HASONEVALUE ( DimProduct[Product Name] ) && NOT ISBLANK ( ThisProfit ),
+        DIVIDE ( RunningProfit, AllProfit )
+    )
+```
+**In plain words:** list every product's profit, add up the ones at least as big as this one, then divide by the total.
+**Why ALL:** the chart only shows 15 products, but the percentage must be out of all 118. ALL brings the hidden products back.
+
+| Product rank | Python | Power BI |
+|---|---|---|
+| 1 | 19.1% | 19.1% ✅ |
+| 5 | 60.7% | 60.7% ✅ |
+| 8 | 84.8% | 84.8% ✅ |
+| 15 | 93.1% | 93.1% ✅ |
 
 ## Filter context: one example
 **Late Order Rate %** is one formula, but it gives a different answer for each filter:
