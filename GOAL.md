@@ -1,11 +1,11 @@
 # GOAL.md — What "done" looks like (read this when you feel stuck)
 
 ## The one-sentence goal
-Build a **Supply Chain Performance Dashboard** that answers *why deliveries are late and where profit is lost*, using Excel, Power Query, Power BI (DAX + data model), Python, Word, and PowerPoint — finished in **~2 weeks** and ready to show recruiters (Menasha Data Analyst Intern, Summer 2027).
+Build a **Supply Chain Performance Dashboard** that answers *why deliveries are late and where profit is lost*, using Excel, Power Query, Power BI (DAX + data model), Python, Word, and PowerPoint — finished in **~2 weeks** and ready to share.
 
 ## Why this project exists
-- Close the skill gap in the Menasha posting: **Power BI, Power Query, data relationships, DAX, intermediate Excel, generative AI tools, capstone presentation.**
-- Give me a real project I can **explain line by line** in an interview.
+- Build my skills in: **Power BI, Power Query, data relationships, DAX, intermediate Excel, generative AI tools, capstone presentation.**
+- Give me a real project I can **explain line by line**.
 
 ## Business questions (the ONLY questions this project answers)
 1. Why are deliveries late, and where (region, shipping mode, market) is it worst?

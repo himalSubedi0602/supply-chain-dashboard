@@ -20,7 +20,7 @@ Update this at the end of every work session (2 minutes). Agents update it too.
 | 6 | Dashboard | 5 hrs | ☑ Done | 2026-12-15 |
 | 7 | Insights | 2 hrs | ☑ Done | 2026-12-16 |
 | 8 | Word report + PowerPoint | 4 hrs | ☑ Done | 2026-12-16 |
-| 9 | Publish | 1 hr | ☐ To Do | |
+| 9 | Publish | 1 hr | ◐ Doing | |
 
 Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 
@@ -35,7 +35,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 | 4 | 2026-12-14 | | **Phase 2 done.** Himal built 4 pivots, 2 charts and 3 findings in Excel; all numbers match Python. Found the extra-spaces problem along the way. | Phase 3: Power Query cleaning in Power BI web | No |
 | 5 | 2026-12-14 | | **Phase 3 done.** Dataflows in Power BI web need paid capacity, so cleaning moved to Excel for Mac. Fixed encoding and the "gateway" error. Clean table FactOrders (180,519 × 35) loaded into `data/supply_chain_model.xlsx`; all 12 checks match Python. | Phase 4: build the star schema (dimension tables + relationships) | No |
 | 6 | 2026-12-14 | | **Phase 4 done.** Built the star schema: 5 tables in Excel Power Query, uploaded to Power BI web, DimDate made with DAX, 5 relationships. Slicer test matches Python. Found data issue #6 (markets take turns). | Phase 5: DAX measures | No |
-| 7 | 2026-12-15 | | **Phase 5 done.** Built 16 DAX measures in Power BI web (money, delivery, time, targets and ranking). All match Python. Added 13 interview practice questions. | Phase 6: build the 3-page dashboard | No |
+| 7 | 2026-12-15 | | **Phase 5 done.** Built 16 DAX measures in Power BI web (money, delivery, time, targets and ranking). All match Python. | Phase 6: build the 3-page dashboard | No |
 | 8 | 2026-12-15 | | **Phase 6 done.** Built the 3-page dashboard in Power BI web and added one measure (17 now). Numbers match Python. Final screenshots saved. | Phase 7: write 3–5 findings with recommendations | No |
 | 9 | 2026-12-16 | | **Phase 7 done.** 4 findings, each with a number and a recommendation, in `report/FINDINGS.md`. Checked the dataset license (CC BY 4.0) and added credit. **Phase 8 started:** Claude drafted the report and slides. **Phase 8 done:** Himal checked and approved both, and both have PDF copies. | Phase 9: finish the README, retake `overview.png`, privacy check, go public | No |
 
@@ -128,7 +128,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 **First question: where can Power Query run?** Himal chose to try Power BI web first, with Excel for Mac as the backup.
 - **Try 1, Dataflow Gen2 ❌:** error "not supported in the SharedOnPremium SKU. Assign a supported SKU capacity." *Simple version:* Dataflow Gen2 needs a paid "engine room" (Fabric capacity) behind the workspace. Our free My workspace doesn't have one, like trying to run a dishwasher in a house with no water pipes.
 - **Try 2, Dataflow Gen1 ❌:** not offered in the New item list at all.
-- **Try 3, Power Query inside a semantic model:** skipped. *(Correction 2026-12-15: the web model editor does show a "Transform data" button, so this might have worked. We never tested it. Don't say "the web can't do Power Query" in an interview; say "I chose Excel because Dataflows needed paid capacity.")* The Upload button had moved, and even if it worked, our 96 MB CSV would need OneDrive first. Too much risk for a 4-hour phase.
+- **Try 3, Power Query inside a semantic model:** skipped. *(Correction 2026-12-15: the web model editor does show a "Transform data" button, so this might have worked. We never tested it.)* The Upload button had moved, and even if it worked, our 96 MB CSV would need OneDrive first. Too much risk for a 4-hour phase.
 - **✅ Decision (2026-12-14): clean the data with Power Query in Excel for Mac.** Then upload the clean file to Power BI web for the model, DAX and dashboard (Phases 4–6). *Simple version:* the web kitchen had no stove, so we cook at home (Excel) and bring the finished dish to the party (Power BI). It's the same Power Query and the same recipe language (M), so the skill is identical.
 - **Power Query works in Excel for Mac ✅.** Data → Get Data → Text/CSV opened the Power Query Editor.
 - **Claude wrote the cleaning recipe** (`powerbi/power_query/FactOrders.pq`, 11 steps) and a Spanish → English list of all 164 countries (`data/country_names.csv`).
@@ -166,7 +166,7 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 - **Group 2, Delivery ✅ (2026-12-15):** Total Orders 65,752, Delivered 62,897, Late 36,048, Late Rate 57.3%, On-Time 42.7%, average delay 0.565 days. All 6 match Python. *Simple version:* out of every 10 packages that weren't canceled, almost 6 came late. New word learned: `CALCULATE` = "do this sum, but only for these rows", like counting only the red marbles in the jar.
 - **Group 3, Time ✅ (2026-12-15):** Sales last month, change vs last month, sales last year, change vs last year. Checked Jan 2016 and Sep 2017: both match Python to the cent. *Simple version:* the calendar table lets the computer flip back one page (last month) or one whole calendar (last year) and compare. Example: Sep 2017 sales were 3.1% above August and 14.1% above Sep 2016.
 - **Group 4, Targets and ranking ✅ (2026-12-15):** on-time delivery is 47.3 percentage points below the 90% goal. All 118 products ranked by profit: the top product is a gun safe ($756k) and the top 8 products make about 85% of all profit. Only 3 products lose money, about $1,391 together. *Simple version:* a few star players score almost all the goals, and the 3 weakest players barely hurt the team.
-- **All 16 measures are built and match Python.** Himal found filter context hard to explain at first. The classroom example helped (same question, different people in the room), and the quick check was answered correctly. Keep practicing with the interview questions at the bottom of this file.
+- **All 16 measures are built and match Python.** Himal found filter context hard to explain at first. The classroom example helped (same question, different people in the room), and the quick check was answered correctly.
 
 **Phase 5 done.**
 
@@ -209,6 +209,13 @@ Status options: ☐ To Do · ◐ Doing · ☑ Done · ⚠ Blocked
 - **The slides wouldn't open on the Mac.** The Python tool that made them left one line out of the file's "table of contents", the line that says where the speaker notes are. *Like a book with a chapter missing from its contents page: some readers shrug, but Apple's apps got stuck.* We tested simpler versions until we found the cause, then added the missing line. We also changed the font from Calibri to Arial, which Macs and Windows both have. Keynote now opens the slides.
 - **Word wouldn't save a PDF from a script.** The save command failed each time, so we made the PDF with Pages (Apple's version of Word) instead. *Like a stuck door: we used the other door.* Word confirmed the report is one page.
 
+### Phase 9 — Publish (started 2026-12-16)
+**In simple words:** we clean the house before inviting guests. Strangers should understand the project in 2 minutes, and nothing private should be lying around.
+- **README finished:** main finding first, then all 3 dashboard pictures, the findings, how it was built, how AI helped, and the limits.
+- **Fixed a wrong phrase:** the old README said "180,000+ orders". There are 180,519 *item rows* but only 65,752 orders. *Like counting every item on your receipts instead of counting the receipts.*
+- **Privacy check before going public.** Searched every file and every old commit: no passwords, keys, phone numbers or raw data file. *Like checking your pockets before lending someone your coat.*
+- **Himal's decision:** make this one repo public, so people can see the whole project. The Power BI file stays off for now.
+
 ---
 
 ## Data-quality issues found (Phase 1)
@@ -244,164 +251,3 @@ Also small: 4 columns are empty or always the same value (dropped); **extra spac
 
 ## Parking Lot (good ideas, NOT for this project)
 - **After the project is finished:** make a Claude artifact (a shareable page) that explains the whole project with screenshots. Material: this file, `powerbi/DASHBOARD.md` and `powerbi/screenshots/`.
-
----
-
-## Interview notes (things I learned and can explain)
-- **Why not upload the raw data?** It's ~180k rows (too big for a code repo) and it's someone else's dataset. I link to the source instead and keep it out with `.gitignore`.
-- **What is data profiling?** Checking the data before analyzing it: size, types, blanks, duplicates, and whether columns agree. My best example: the "Order Profit Per Order" column is actually profit per *item*. I proved it because the value differs between items of the same order in 70% of orders.
-- **Data-quality fix to explain in the interview (pick one):** canceled shipments. 7,754 rows were never delivered, but 4,423 of them look late by their dates. I left them out of the late rate, so the rate is 57.3% instead of a misleading 54.8%. (Same result whether you count item rows or whole orders: 2,855 of 65,752 orders were canceled.)
-- **How I got Power BI working on a Mac:** Power BI Desktop is Windows-only, so I used Power BI on the web with my university account (Free license). Creating a dataset from the "paste data" button failed silently, so I uploaded an Excel file instead and tested that I could write DAX and mark a date table in the browser.
-- **Why Power Query ran in Excel, not Power BI:** Power BI Desktop is Windows-only, and Dataflows on the web need a paid Fabric capacity. (The web model editor also has a Transform data button, which I didn't test.) Excel's Power Query is the same engine and M language, so I cleaned there and loaded the result into Power BI web.
-- **Power Query in one sentence:** a recorded cleaning recipe. Each step is saved, so pressing Refresh repeats all of them on new data. Mine had 14 steps: encoding, drop 22 columns, set types, trim spaces, translate countries with a lookup (merge), rename, add helper columns, remove duplicates.
-- **My data-quality fix story #2:** the region names had invisible trailing spaces ("US Center "). They showed up in my Excel pivot, and the AI assistant pointed them out. A check of the full data in Python found 13 affected values, and the fix was trimming every text column in Power Query.
-- **Star schema in one breath:** one fact table (FactOrders, 180,519 sales rows with IDs and numbers) surrounded by 5 dimension tables (Product, Customer, Geography, Shipping, Date) that hold the descriptions. Connected many-to-one, single direction. Why: no repeated details, slicers filter everything, and time formulas need a proper calendar. Tricky bit: the US has 4 regions, so geography needed a combined key (Country | Region).
-- **Data surprise found by checking a number that looked odd:** Europe's 2016 sales were tiny compared with its total. An AI assistant flagged it while I was testing the slicers, and a month-by-month check showed the markets take turns: most months only one market has orders. So I don't compare markets over time; I compare them on rates (late %, margin) instead.
-- **XLOOKUP:** `XLOOKUP(what to find, where to look, what to bring back, if not found)`. I used it to pull each region's on-time target from a lookup table, with `TRIM()` to fix a double-space typo in the data.
-- **What is a virtual environment?** A private toolbox of Python packages for one project, so it doesn't break or depend on other projects.
-
----
-
-## Interview practice questions
-**How to use:** say your answer out loud first, then click the question to see a sample answer. Use your own words, don't memorize.
-*(In VS Code, press Cmd + Shift + V to make the questions clickable.)*
-
-<details>
-<summary><b>1. What is this project about?</b></summary>
-
-I analyzed about 180,000 order rows to find out why deliveries are late and where profit comes from. I used Python, Excel, Power Query, and Power BI with DAX.
-
-</details>
-
-<details>
-<summary><b>2. What is your main finding so far?</b></summary>
-
-57.3% of orders that weren't canceled came late. Shipping mode matters most: First Class was late 100% of the time, Second Class 80.0%, Same Day 48.4% and Standard Class 39.8%. Regions only range from about 52% to 60%.
-
-</details>
-
-<details>
-<summary><b>3. What is a star schema, and why did you use one?</b></summary>
-
-One main table of events (orders) with small lookup tables around it: product, customer, place, shipping mode and date. *Like an attendance book that only writes student numbers, plus a separate student list.* Details are stored once, and one slicer can filter everything.
-
-</details>
-
-<details>
-<summary><b>4. What is a measure?</b></summary>
-
-A saved formula that recalculates for whatever is selected. *Like a scoreboard that changes when you pick a different team.*
-
-</details>
-
-<details>
-<summary><b>5. What is filter context?</b></summary>
-
-It means which rows a measure can see right now. My late rate is 57.3% overall but 100% for First Class, because there it only counts First Class orders. *Like asking "what share of you wear glasses?" in different classrooms: same question, different people in the room.*
-
-</details>
-
-<details>
-<summary><b>6. Quick check: On-Time Delivery % is on a card and you click 2016. Which orders does it look at? A) every year, B) only 2016, C) only late orders</b></summary>
-
-**B.** The slicer hides every other year, so the formula only sees 2016 orders.
-
-</details>
-
-<details>
-<summary><b>7. What does CALCULATE do?</b></summary>
-
-It runs a calculation with an extra filter. Late Orders = count the orders, but only the late ones. *Like counting only the red marbles in the jar.*
-
-</details>
-
-<details>
-<summary><b>8. Why use DISTINCTCOUNT for orders instead of counting rows?</b></summary>
-
-One order can have several items, so it can fill several rows. There are 180,519 rows but only 65,752 orders.
-
-</details>
-
-<details>
-<summary><b>9. Why use DIVIDE instead of the / sign?</b></summary>
-
-If the bottom number is 0 or blank, DIVIDE returns blank instead of an error or infinity.
-
-</details>
-
-<details>
-<summary><b>10. Why do you need a date table?</b></summary>
-
-It holds every day with no gaps, so Power BI can step back one month or one year to compare sales.
-
-</details>
-
-<details>
-<summary><b>11. Tell me about a data-quality problem you fixed.</b></summary>
-
-Canceled orders. They were never delivered, but counting them in the total made the late rate look like 54.8%. Leaving them out gives 57.3%.
-
-</details>
-
-<details>
-<summary><b>12. What are the limits of your analysis?</b></summary>
-
-The data looks computer-generated: First Class always takes exactly 2 days, and profit margin is 12% in every market. Most months have orders from only one market, so I don't compare markets over time. Data after Sep 2017 is incomplete, so trends stop there.
-
-</details>
-
-<details>
-<summary><b>13. How did you use AI, and how did you check it?</b></summary>
-
-AI wrote the Python checks and the Power Query recipes, suggested the DAX formulas, and explained them to me. I built the Excel pivots and charts, and put the model and measures together in Power BI. We compared the Power BI results with separate Python calculations, and they matched. AI also made mistakes that we corrected, such as a rounding slip (39.9% instead of 39.8%).
-
-</details>
-
-<details>
-<summary><b>14. In Power BI, what is the difference between a filter on a visual, on a page, and on all pages?</b></summary>
-
-It's how far the filter reaches: one chart, one page, or the whole report. I once put a date filter on all pages by mistake, and total sales dropped from $33.05M to $30.77M. I noticed because the card no longer matched my checked number, and moved the filter to the line chart only.
-
-</details>
-
-<details>
-<summary><b>15. Why not use "Days Real" to explain why orders are late?</b></summary>
-
-Because it already contains the answer. Late means the real days were more than the promised days. *Like predicting who won a game by looking at the final score.* I only use things known before shipping, such as shipping mode, market and product category. This mistake is called data leakage.
-
-</details>
-
-<details>
-<summary><b>16. Does the Key influencers visual prove what causes late orders?</b></summary>
-
-No. It shows which groups go together with more late orders, not why. First Class is linked to being late, but the data doesn't say what goes wrong in that process.
-
-</details>
-
-<details>
-<summary><b>17. What is a Pareto chart, and what did yours show?</b></summary>
-
-It lines products up from most to least profit, with a line adding up the share. 8 of 118 products make about 85% of the profit. *Like a team where a few players score most of the points.*
-
-</details>
-
-<details>
-<summary><b>18. What happens to your chart titles when someone uses a slicer?</b></summary>
-
-The numbers change, but the titles are fixed text. For example, 3 products lose money across all years, but none do in 2016. So a title can become wrong, and a note on the page should say that titles describe all years together.
-
-</details>
-
-<details>
-<summary><b>19. What would you recommend about First Class shipping?</b></summary>
-
-Change the promise from 1 day to 2. All 9,602 First Class orders took exactly 2 days, so this is likely easier than speeding up the process. On-time delivery would rise from 42.7% to 58.0%. But packages wouldn't arrive any sooner, so I'd first check how customers feel about a 2-day promise.
-
-</details>
-
-<details>
-<summary><b>20. Tell me about a time the data changed your mind.</b></summary>
-
-I first thought the company should cut the products that lose money most often. Checking the data showed that the 8 products with the biggest losses are also the 8 that earn the most. So I changed my recommendation: review the 6,301 worst sales for pricing mistakes or unusual costs.
-
-</details>

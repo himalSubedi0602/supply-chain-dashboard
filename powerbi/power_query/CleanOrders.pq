@@ -10,7 +10,7 @@ let
     // Encoding 1252 = Western European (same as latin-1 in Python),
     //    so "México" does not turn into "M?xico".
     Source = Csv.Document(
-        File.Contents("/Users/himalsubedi/Downloads/supply-chain-dashboard/data/DataCoSupplyChainDataset.csv"),
+        File.Contents("/path/to/supply-chain-dashboard/data/DataCoSupplyChainDataset.csv"),
         [Delimiter = ",", Columns = 53, Encoding = 1252, QuoteStyle = QuoteStyle.None]
     ),
 

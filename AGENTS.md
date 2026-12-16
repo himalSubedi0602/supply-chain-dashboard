@@ -12,10 +12,10 @@ Read **GOAL.md** and **PLAN.md** before doing anything.
 | 1 | **Claude Code** (main coding agent) | Builder + teacher | Python notebook, data dictionary, Excel file via openpyxl, Word/PowerPoint generation, README, docs, git guidance |
 | 2 | **Codex** (backup coding agent) | Second opinion | Reviewing code, double-checking DAX and M code, fixing a stuck task when Claude Code hits the three-strike rule |
 | 3 | **Claude / ChatGPT chat** | Tutor | Explaining DAX, Power Query, star schema, filter context in plain words; drafting findings text |
-| 4 | **Copilot in Power BI / Excel** (if available) | In-tool helper | Suggesting DAX, summarizing visuals — and a talking point for Menasha |
+| 4 | **Copilot in Power BI / Excel** (if available) | In-tool helper | Suggesting DAX, summarizing visuals |
 | 5 | **Me (Himal)** | Owner + decision maker | Building the Power BI model and dashboard by hand, testing every measure, verifying every number, final decisions |
 
-**Rule of thumb:** agents write code and docs; **I build the Power BI dashboard and DAX myself** with agents explaining. Menasha will test me on these skills.
+**Rule of thumb:** agents write code and docs; **I build the Power BI dashboard and DAX myself** with agents explaining.
 
 ---
 
@@ -39,7 +39,7 @@ Read **GOAL.md** and **PLAN.md** before doing anything.
 ## 3. Rules for all agents
 
 ### Must do
-1. **Explain before or after every change** in plain, simple words (no heavy jargon). I must be able to explain it in an interview.
+1. **Explain before or after every change** in plain, simple words (no heavy jargon). I must be able to explain it myself.
 2. **Follow PLAN.md phases in order.** Work on one phase at a time.
 3. **Respect timeboxes and the three-strike rule** in GOAL.md. If a fix fails 3 times, stop, write it in PROGRESS.md → Blockers, and propose ONE fallback from PLAN.md Section 8.
 4. **Verify column names** against the real CSV before writing code. Don't assume.
@@ -73,7 +73,6 @@ Read **GOAL.md** and **PLAN.md** before doing anything.
 - **Check:** "Here are my numbers from the dashboard and from Excel. Do they match? If not, list possible reasons."
 - **Unstick:** "I've tried this 3 times and it fails. Don't fix it yet. Explain what's likely wrong and give me one simpler fallback."
 - **Review:** "Review my Power Query steps for mistakes, but don't rewrite them. List issues only."
-- **Interview:** "Ask me 5 interview questions about this project and grade my answers."
 
 ---
 

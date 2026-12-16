@@ -10,7 +10,6 @@ Read **GOAL.md** first. Track progress in **PROGRESS.md**. Agent rules are in **
 |---|---|
 | Scenario | Data analyst at a packaging / supply chain company |
 | Main question | Why are deliveries late, and where is profit lost? |
-| Target role | Menasha Corporation — Data Analyst Intern (Summer 2027) |
 | Time | ~22–30 hrs manual, ~12–18 hrs with Claude Code / Codex |
 | Budget | $0 (free tools + existing Claude and ChatGPT subscriptions) |
 | Machine | Mac (M3, 8 GB RAM) + Windows campus lab or Power BI web for Power BI |
@@ -293,18 +292,7 @@ supply-chain-dashboard/
 
 ---
 
-## 10. Interview prep checklist
-- [ ] Explain the star schema and why I split the data
-- [ ] Explain filter context with the On-Time Delivery % measure
-- [ ] Walk through 3 DAX measures without notes
-- [ ] Describe 1 data-quality issue and the fix
-- [ ] State my top finding with its number
-- [ ] Explain how I used AI and how I checked its output
-- [ ] Present the deck in under 5 minutes
-
----
-
-## 11. Resume bullets (fill after finishing)
+## 10. Resume bullets (fill after finishing)
 **Supply Chain Performance Dashboard** – Tech: Power BI, Power Query, DAX, Excel, Python, PowerPoint
 - Built a 3-page Power BI dashboard analyzing 180,000+ orders with a star-schema model and [N] DAX measures for delivery and profit KPIs.
 - Found that [key insight with number] and presented recommendations to improve on-time delivery in a capstone-style report.
